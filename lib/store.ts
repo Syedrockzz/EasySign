@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { db, signingDb } from './db';
+import { db, signingDb, transaction } from './db';
 import type { Draft, Recipient } from './types';
 import type { SigningField } from './signing-types';
 
@@ -14,26 +14,26 @@ function map(row: Row): Draft {
     recipients: JSON.parse(row.recipients), createdAt: row.created_at, updatedAt: row.updated_at,
   };
 }
-export function listDrafts(organizationId: string): Draft[] {
-  return (signingDb().prepare('SELECT ' + columns + ' FROM drafts WHERE organization_id = ? ORDER BY updated_at DESC').all(organizationId) as Row[]).map(map);
+export async function listDrafts(organizationId: string): Promise<Draft[]> {
+  return ((await signingDb().prepare('SELECT ' + columns + ' FROM drafts WHERE organization_id = ? ORDER BY updated_at DESC').all(organizationId)) as Row[]).map(map);
 }
-export function getDraft(organizationId: string, id: string): Draft | null {
-  const row = signingDb().prepare('SELECT ' + columns + ' FROM drafts WHERE organization_id = ? AND id = ?').get(organizationId, id) as Row | undefined;
+export async function getDraft(organizationId: string, id: string): Promise<Draft | null> {
+  const row = (await signingDb().prepare('SELECT ' + columns + ' FROM drafts WHERE organization_id = ? AND id = ?').get(organizationId, id)) as Row | undefined;
   return row ? map(row) : null;
 }
-export function createDraft(organizationId: string, title: string, filename: string, pdf: Uint8Array, recipients: Recipient[]): Draft {
+export async function createDraft(organizationId: string, title: string, filename: string, pdf: Uint8Array, recipients: Recipient[]): Promise<Draft> {
   const id = randomUUID();
   const now = new Date().toISOString();
   const hash = createHash('sha256').update(pdf).digest('hex');
-  db().prepare('INSERT INTO drafts (id,organization_id,title,filename,size,recipients,created_at,updated_at,sha256,pdf) VALUES (?,?,?,?,?,?,?,?,?,?)')
-    .run(id, organizationId, title, filename, pdf.byteLength, JSON.stringify(recipients), now, now, hash, pdf);
-  return getDraft(organizationId, id)!;
+  (await db().prepare('INSERT INTO drafts (id,organization_id,title,filename,size,recipients,created_at,updated_at,sha256,pdf) VALUES (?,?,?,?,?,?,?,?,?,?)')
+    .run(id, organizationId, title, filename, pdf.byteLength, JSON.stringify(recipients), now, now, hash, pdf));
+  return (await getDraft(organizationId, id))!;
 }
-export function updateDraft(organizationId: string, id: string, title: string, recipients: Recipient[]): Draft | null {
-  const draft=getDraft(organizationId,id);
+export async function updateDraft(organizationId: string, id: string, title: string, recipients: Recipient[]): Promise<Draft | null> {
+  const draft=(await getDraft(organizationId,id));
   if (!draft || draft.status!=='draft') return null;
   const c=signingDb();
-  const layout=c.prepare('SELECT fields FROM field_layouts WHERE draft_id=?').get(id) as {fields:string}|undefined;
+  const layout=(await c.prepare('SELECT fields FROM field_layouts WHERE draft_id=?').get(id)) as {fields:string}|undefined;
   let updated:SigningField[]|undefined;
   if (layout) {
     const oldEmails=new Set(draft.recipients.map(r=>r.email));
@@ -49,16 +49,14 @@ export function updateDraft(organizationId: string, id: string, title: string, r
       return {...f,signer};
     });
   }
-  c.exec('BEGIN IMMEDIATE');
-  try {
-    const result=c.prepare("UPDATE drafts SET title = ?, recipients = ?, updated_at = ? WHERE organization_id = ? AND id = ? AND NOT EXISTS (SELECT 1 FROM signing_requests WHERE draft_id=drafts.id)")
-      .run(title, JSON.stringify(recipients), new Date().toISOString(), organizationId, id);
-    if (result.changes && updated) c.prepare('UPDATE field_layouts SET fields=? WHERE draft_id=?').run(JSON.stringify(updated),id);
-    c.exec('COMMIT');
-    return result.changes ? getDraft(organizationId,id) : null;
-  } catch(e) {c.exec('ROLLBACK');throw e;}
+  return transaction(async()=>{
+    const result=(await c.prepare("UPDATE drafts SET title = ?, recipients = ?, updated_at = ? WHERE organization_id = ? AND id = ? AND NOT EXISTS (SELECT 1 FROM signing_requests WHERE draft_id=drafts.id)")
+      .run(title, JSON.stringify(recipients), new Date().toISOString(), organizationId, id));
+    if (result.changes && updated) (await c.prepare('UPDATE field_layouts SET fields=? WHERE draft_id=?').run(JSON.stringify(updated),id));
+    return result.changes ? (await getDraft(organizationId,id)) : null;
+  });
 }
-export function getPdf(organizationId: string, id: string): { filename: string; pdf: Uint8Array } | null {
-  return (db().prepare('SELECT filename, pdf FROM drafts WHERE organization_id = ? AND id = ?').get(organizationId, id) as
+export async function getPdf(organizationId: string, id: string): Promise<{ filename: string; pdf: Uint8Array } | null> {
+  return ((await db().prepare('SELECT filename, pdf FROM drafts WHERE organization_id = ? AND id = ?').get(organizationId, id)) as
     { filename: string; pdf: Uint8Array } | undefined) ?? null;
 }

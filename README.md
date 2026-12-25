@@ -1,6 +1,6 @@
 # EasySign
 
-EasySign is an electronic signature SaaS project. The current milestone provides local PDF drafts and organization accounts.
+EasySign is an electronic signature SaaS project. It supports PDF signing, templates, workspaces and self signing.
 
 ## Run locally
 
@@ -15,12 +15,11 @@ Open http://localhost:3000 and choose **Create account**. Enter your name, email
 
 ## Available features
 
-- Account registration, sign in and sign out
-- Organization workspaces with admin and sender roles
-- Admins can add existing accounts to a workspace and remove members
-- Members can switch between their workspaces
-- PDF draft upload, preview, editing and search
-- Document access restricted to the active workspace
+- Accounts, workspace membership and roles
+- PDF upload, preview, signing fields and templates
+- Signature requests, signer links, reminders and completion notifications
+- Self signing for visitors and workspace members
+- Completed PDFs, signing activity and email outbox
 
 ## Existing local drafts
 
@@ -37,7 +36,7 @@ This assigns all unassigned local drafts to that workspace. Check the email and 
 
 Data is stored in .data/easysign.sqlite and excluded from Git. Sessions use HTTP-only cookies and random tokens stored as hashes. Passwords are hashed with scrypt. For HTTPS deployment, set APP_ORIGIN to the exact public origin, for example https://sign.example.com.
 
-This is a local development milestone. Email ownership verification, password recovery, MFA, production rate limiting, backups and a security review are still needed before inviting real customers. Signing fields, sending, signature capture and completed PDFs are planned next.
+Email ownership verification, password recovery, MFA, backups and a security review are still needed before inviting real customers.
 
 ## Structure
 
@@ -53,4 +52,4 @@ Choose **Send for signature** after placing fields. Local development uses the E
 
 ## Deployment
 
-A Docker image and Render Blueprint are provided for a single host with persistent SQLite storage. See [Deployment guide](docs/DEPLOYMENT.md) for setup and email configuration.
+A Docker image and Render Blueprint are provided for Render Free with Neon PostgreSQL. See [Deployment guide](docs/DEPLOYMENT.md) for setup and email configuration.

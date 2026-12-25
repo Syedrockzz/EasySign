@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { PDFDocument } from 'pdf-lib';
 import { guard,json } from '@/lib/http';
-import { signingDb } from '@/lib/db';
+import { signingDb, transaction } from '@/lib/db';
 import { createDraft } from '@/lib/store';
 
 export const runtime='nodejs';
@@ -18,15 +18,13 @@ export async function POST(req:Request) {
     const pdf=await PDFDocument.load(bytes);
     if (pdf.getPageCount()>500 || pdf.getPageCount()<1) throw Error('PDF must contain 1 to 500 pages.');
     const c=signingDb(), org=g.account.organization.id, request=randomUUID(), now=new Date().toISOString();
-    c.exec('BEGIN IMMEDIATE');
-    try {
+    return await transaction(async()=>{
       const filename=file.name.replace(/[\\/\x00-\x1f]/g,'_').slice(0,180)||'signed.pdf';
-      const draft=createDraft(org,title.trim(),filename,bytes,[]);
-      c.prepare('INSERT INTO signing_requests (id,draft_id,organization_id,fields,status,completed_pdf,created_at) VALUES (?,?,?,?,?,?,?)')
-        .run(request,draft.id,org,'[]','completed',bytes,now);
-      c.prepare('INSERT INTO signing_events VALUES (?,?,?,?,?)').run(randomUUID(),request,'self-signed copy saved',null,now);
-      c.exec('COMMIT');
+      const draft=(await createDraft(org,title.trim(),filename,bytes,[]));
+      (await c.prepare('INSERT INTO signing_requests (id,draft_id,organization_id,fields,status,completed_pdf,created_at) VALUES (?,?,?,?,?,?,?)')
+        .run(request,draft.id,org,'[]','completed',bytes,now));
+      (await c.prepare('INSERT INTO signing_events VALUES (?,?,?,?,?)').run(randomUUID(),request,'self-signed copy saved',null,now));
       return json({id:draft.id},201);
-    } catch(e) {c.exec('ROLLBACK');throw e;}
+    });
   } catch(e){return json({error:e instanceof Error?e.message:'Could not save the signed PDF.'},400);}
 }

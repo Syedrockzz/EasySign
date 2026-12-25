@@ -2,10 +2,15 @@ services:
   - type: web
     name: easysign
     runtime: docker
-    plan: 1c-2g
+    plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
-    disk:
-      name: easysign-data
-      mountPath: /app/.data
-      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: EMAIL_TRANSPORT
+        value: preview
+      - key: DELIVERY_WORKER
+        value: "off"
+      - key: DELIVERY_CRON_SECRET
+        generateValue: true

@@ -3,7 +3,7 @@ import { sameOrigin } from '@/lib/auth';
 import { participant,sign } from '@/lib/signing';
 import type { SigningField } from '@/lib/signing-types';
 export async function GET(_:Request,{params}:{params:Promise<{token:string}>}){
-  const p=participant((await params).token);
+  const p=(await participant((await params).token));
   if(!p || p.signed_at || p.status!=='sent')return json({error:'Link unavailable.'},404);
   return json({name:p.name,fields:(JSON.parse(p.fields) as SigningField[]).filter(f=>f.signer===p.email)});
 }
