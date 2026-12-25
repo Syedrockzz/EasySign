@@ -26,7 +26,7 @@ export function Dashboard({ documentsOnly = false }: { documentsOnly?: boolean }
   useEffect(() => {
     const controller = new AbortController();
     fetch('/api/documents', { signal: controller.signal, cache: 'no-store' })
-      .then(async res => { if (!res.ok) throw new Error('Could not load documents.'); return res.json(); })
+      .then(async res => { if (res.status === 401) { window.location.assign('/login'); throw new Error('Sign in required.'); } if (!res.ok) throw new Error('Could not load documents.'); return res.json(); })
       .then(setDrafts).catch(err => { if (err.name !== 'AbortError') setError('Could not load documents. Refresh to try again.'); })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
@@ -51,7 +51,7 @@ export function Dashboard({ documentsOnly = false }: { documentsOnly?: boolean }
       <div className="section-heading"><div><div className="eyebrow">AT A GLANCE</div><h2>Document overview</h2></div></div>
       <div className="stats-grid">{stats.map((s, i) => <div className="stat-card" key={s.label}>
         <span className={'stat-icon ' + s.tone}><Icon name={s.icon}/></span>
-        <strong>{loading || error ? '—' : i === 0 || i === 3 ? drafts.length : 0}</strong><span>{s.label}</span>
+        <strong>{loading || error ? '—' : i === 3 ? drafts.length : drafts.filter(d => d.status === (i === 0 ? 'draft' : i === 1 ? 'sent' : 'completed')).length}</strong><span>{s.label}</span>
       </div>)}</div>
     </section>}
     <section className="documents-section">
@@ -65,7 +65,7 @@ export function Dashboard({ documentsOnly = false }: { documentsOnly?: boolean }
         {loading ? <div className="empty">Loading documents…</div> : error ? <div className="empty error" role="alert">{error}</div> :
           filtered.length ? <div>{(documentsOnly ? filtered : filtered.slice(0, 5)).map(d => <Link href={'/documents/' + d.id} className="doc-row" key={d.id}>
             <span className="doc-name"><span className="file-icon"><Icon name="file"/></span><span><strong>{d.title}</strong><small>{d.filename}</small></span></span>
-            <span><span className="status">Draft</span></span><span className="date-cell">{date(d.updatedAt)}</span><Icon name="chevron" width="16" height="16"/>
+            <span><span className="status">{d.status}</span></span><span className="date-cell">{date(d.updatedAt)}</span><Icon name="chevron" width="16" height="16"/>
           </Link>)}</div> :
           <div className="empty-state"><span className="empty-icon"><Icon name={query ? 'search' : 'files'} width="28" height="28"/></span>
             <strong>{query ? 'No matching documents' : 'No documents yet'}</strong>
@@ -74,7 +74,7 @@ export function Dashboard({ documentsOnly = false }: { documentsOnly?: boolean }
           </div>}
       </div>
     </section>
-    <div className="workspace-note"><Icon name="shield" width="16" height="16"/> Local development workspace · Signing and delivery are planned next</div>
+    <div className="workspace-note"><Icon name="shield" width="16" height="16"/> Local development workspace</div>
     {modal && <NewDraft onClose={() => setModal(false)} onCreated={created}/>}
   </>;
 }

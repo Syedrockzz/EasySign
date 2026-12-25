@@ -13,3 +13,267 @@ button,input,select{font:inherit}button,a{ -webkit-tap-highlight-color:transpare
 .modal-backdrop{position:fixed;inset:0;background:#19143388;display:grid;place-items:center;z-index:10;padding:18px}.modal{background:#fff;border-radius:18px;width:min(540px,100%);max-height:90vh;overflow:auto;padding:22px;box-shadow:0 18px 60px #17112d40}.modal-header,.field-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.modal-header{margin-bottom:17px}.icon-button{background:transparent;color:var(--muted);padding:6px}.icon-button:hover{background:#f0edff}.dropzone{border:1.5px dashed #b9b0e9;border-radius:12px;display:flex;align-items:center;flex-direction:column;gap:3px;background:#faf9ff;padding:19px;cursor:pointer;margin-bottom:17px;text-align:center}.dropzone.dragging{background:#ede8ff;border-color:var(--purple)}.dropzone span:last-of-type{color:var(--muted);font-size:12px}.dropzone input{width:1px;height:1px;opacity:0;position:absolute}.dropzone:focus-within{outline:3px solid #9b8afa}.upload-icon{color:var(--purple);width:34px;height:34px;margin-bottom:4px}.field-label{display:flex;flex-direction:column;gap:6px;font-weight:650;margin-bottom:16px}.field-label input,.recipient-inputs input,.recipient-inputs select{width:100%;border:1px solid #dcddea;border-radius:8px;padding:9px 10px;color:var(--ink);background:white;min-width:0}.field-heading span{font-size:11px;color:var(--muted)}.recipient-editor{margin-bottom:16px}.recipient-row{display:flex;align-items:flex-start;gap:5px;margin-top:8px}.recipient-inputs{display:grid;grid-template-columns:1fr 1.25fr 75px;gap:6px;flex:1}.text-button{border:0;background:transparent;padding:8px 0}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.error{color:#b42336;font-size:13px}.success{color:#187b58;font-size:13px}
 @media(max-width:1050px){.sidebar{width:190px}.content{padding:25px}.topbar{padding:0 25px}.hero-copy{max-width:74%}.stat-card{padding:12px}.detail-grid{grid-template-columns:1fr}.preview-panel iframe{height:420px}}
 @media(max-width:720px){.sidebar{display:none;position:fixed;top:58px;height:calc(100vh - 58px);width:220px;box-shadow:5px 8px 20px #29204418}.sidebar-open{display:flex}.brand{margin-bottom:25px}.menu-button{display:grid;place-items:center;border:0;background:transparent;color:var(--ink)}.topbar{height:58px;padding:0 14px}.content{padding:16px}.hero{min-height:210px}.hero-copy{max-width:100%;padding:22px}.hero-art{opacity:.16;width:38%}.hero h1{font-size:30px}.hero p{font-size:14px}.stats-grid{grid-template-columns:repeat(2,1fr);gap:9px}.local-pill{font-size:10px}.table-toolbar{flex-wrap:wrap}.table-head,.doc-row{grid-template-columns:minmax(0,1fr) 65px 16px;padding-left:10px;padding-right:10px}.table-head span:nth-child(3),.date-cell{display:none}.recipient-inputs{grid-template-columns:1fr 1fr}.recipient-inputs select{grid-column:span 2}.page-heading{align-items:flex-start;flex-wrap:wrap}}
+
+.auth-page{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#e9e3ff,var(--bg) 65%)}
+.auth-card{width:min(440px,100%);background:white;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 12px 40px #30207012}
+.auth-brand{margin:0 0 27px;padding:0}.auth-card h1{font-size:30px;letter-spacing:-1.2px;line-height:1.2;margin:6px 0}.auth-card>p{color:var(--muted);margin:0 0 22px}
+.auth-submit{width:100%;margin-top:4px}.auth-switch{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;color:var(--muted)}.input-hint{font-size:12px;color:var(--muted);margin:-8px 0 14px;overflow-wrap:anywhere}
+.account-label{min-width:0}.account-label strong,.account-label small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.signout-button{border:0;background:transparent;color:var(--purple-dark);text-align:left;padding:10px 5px 0;font-weight:650}
+.org-panel{margin-bottom:18px;max-width:760px}.org-body{padding:18px}.org-body select{border:1px solid #dcddea;background:white;border-radius:8px;padding:9px;color:var(--ink)}.member-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}.member-row small{display:block;color:var(--muted)}.member-form{margin-top:18px;display:flex;gap:10px;align-items:end;flex-wrap:wrap}.member-form .field-label{margin:0}.member-form+.input-hint{margin:9px 0 0}
+
+.signing-editor{margin-top:20px}.editor-controls,.page-controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:12px 0}.page-controls{align-items:center}.editor-controls label,.signing-editor label{display:flex;flex-direction:column;gap:5px}.editor-controls select,.editor-controls input,.signing-editor input,.sign-form input{padding:9px;border:1px solid #dcddea;border-radius:8px;max-width:100%}
+.pdf-stage{max-width:850px;margin:auto;background:#e8e8f1;padding:12px}.pdf-sheet{position:relative;background:white;line-height:0;cursor:crosshair}.pdf-sheet canvas{width:100%;height:auto;display:block}.placed-field{position:absolute;background:#6145dc33;border:1px solid #6145dc;color:#382390;font-size:11px;line-height:1.3;pointer-events:none;overflow:hidden}.field-list>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sign-form{display:grid;gap:12px}.sign-pad{border:1px solid #aaa;width:100%;height:140px;touch-action:none;background:white}
+.sign-panel{width:min(900px,100%);padding:24px}.sign-form label{display:flex;gap:8px;align-items:center}.sign-form label input:not([type=checkbox]){flex:1}.sign-pad{display:block}
+
+.movable-field{pointer-events:auto;cursor:move;touch-action:none;overflow:visible;user-select:none}
+.field-resize{position:absolute;right:-4px;bottom:-4px;width:11px;height:11px;background:#6145dc;border:1px solid white;cursor:nwse-resize;touch-action:none}
+.private-link{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin:12px 0}
+.private-link a{color:var(--purple-dark);text-decoration:underline;font-weight:650}
+.private-link input{width:min(100%,550px)}
+.signed-preview{width:100%;height:580px;border:1px solid var(--line)}
+.signature-options{display:flex;flex-wrap:wrap;gap:8px}
+.signature-choice{padding:10px 14px;border:1px solid #dcddea;border-radius:9px;background:white;color:var(--ink);cursor:pointer}
+.signature-choice[aria-pressed=true]{border:2px solid var(--purple);background:#f0edff}
+.signature-classic{font-family:Georgia,serif;font-style:italic}
+.signature-modern{font-family:Arial,sans-serif;font-style:italic}
+.signature-typewriter{font-family:monospace;font-style:italic}
+.template-form{display:flex;flex-direction:column;gap:12px}
+.template-form .field-label{margin-bottom:4px}
+.template-form input,.template-form textarea,.template-role input,.template-role select{border:1px solid #dcddea;border-radius:8px;padding:9px;background:white;color:var(--ink);min-width:0}
+.template-form textarea{font:inherit;min-height:80px}
+.template-form>button{align-self:flex-start}
+.template-role{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.template-role input{flex:1}
+.template-item{border-top:1px solid var(--line);padding:15px 0}
+.template-item p{margin:3px 0;color:var(--muted)}
+.template-item small{color:var(--muted)}
+.template-item .editor-controls{margin-bottom:0}
+.template-person{border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:12px}
+.template-check{display:flex;align-items:center;gap:8px;margin:12px 0}
+.delivery-options{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:10px}
+.delivery-options label{margin-top:8px;max-width:240px}
+.delivery-options .input-hint{margin:8px 0 0}
+.mail-body{white-space:pre-wrap}
+
+.self-sign-page,.public-home{min-height:100vh;background:var(--bg)}
+.self-sign-header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border-bottom:1px solid var(--line);padding:12px clamp(16px,4vw,52px)}
+.self-sign-header .brand{margin:0;padding:0}
+.self-sign-content{max-width:1180px;margin:auto;padding:28px clamp(14px,3vw,32px) 50px}
+.privacy-note{padding:11px 15px;border:1px solid #d8d0ff;background:#f0edff;border-radius:10px;color:#44318f}
+.self-file-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.self-file-bar strong{overflow-wrap:anywhere}.self-file-bar span{color:var(--muted)}.self-file-bar button{margin-left:auto}
+.self-editor{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:minmax(220px, .7fr) minmax(0,1.7fr);gap:14px;align-items:start}
+.self-tools h2,.self-preview h2{font-size:19px;margin:0 0 12px}
+.self-preview{grid-column:2;grid-row:1 / span 3}
+.self-tools{min-width:0}
+.self-signature-input .sign-pad{border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+.self-signature-input small{display:block;color:var(--muted);margin:6px 0}
+.self-number-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.self-number-grid label{display:flex;flex-direction:column;gap:3px;text-transform:capitalize}
+.self-number-grid input{width:100%;min-width:0;padding:6px;border:1px solid var(--line);border-radius:6px}
+.self-field-image{height:85%;max-width:95%;object-fit:contain;pointer-events:none}
+.self-preview .movable-field{display:flex;align-items:center;overflow:visible;padding-left:3px}
+.self-preview .movable-field span{overflow:hidden;white-space:nowrap;pointer-events:none}
+.self-save{border-top:1px solid var(--line);padding-top:12px}
+.public-hero{max-width:850px;margin:clamp(40px,10vh,120px) auto;padding:clamp(22px,5vw,60px)}
+.public-hero h1{font-size:clamp(38px,7vw,74px);line-height:1.05;letter-spacing:-.06em;margin:12px 0}
+.public-hero>p{font-size:18px;color:var(--muted);max-width:580px}
+.public-hero .input-hint{font-size:13px;margin:18px 0}
+@media(max-width:800px){.self-editor{display:flex;flex-direction:column}.self-editor>section{width:100%}.self-preview{order:0}.self-sign-header .secondary{font-size:12px}}
+
+/* Locally hosted signature fonts; licenses are in public/signature-fonts. */
+@font-face {
+  font-family: 'EasySign Allura';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/allura-latin-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CE, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2B9-2BA, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD;
+}
+
+@font-face {
+  font-family: 'EasySign Allura';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/allura-vietnamese-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: 'EasySign Allura';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/allura-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'EasySign Allura';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/allura-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+302, U+306-307, U+30A-30C, U+30F, U+311-312, U+31B, U+324, U+326-328, U+32E, U+331, U+335, U+394, U+3A3, U+3A9, U+3BC, U+3C0, U+2010, U+2021, U+2030, U+203C, U+2052, U+2074, U+2116, U+2202, U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+25CA, U+27E8-27E9, U+F6C3, U+F8FF, U+FB00-FB06;
+}
+@font-face {
+  font-family: 'EasySign Dancing Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/dancing-script-latin-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD;
+}
+
+@font-face {
+  font-family: 'EasySign Dancing Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/dancing-script-vietnamese-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: 'EasySign Dancing Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/dancing-script-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'EasySign Dancing Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/dancing-script-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+302, U+306-307, U+30A-30C, U+30F, U+311-312, U+31B, U+324, U+326-328, U+32E, U+331, U+335, U+2021, U+2030, U+2074, U+2116, U+2205, U+2219, U+2248, U+2260, U+2264-2265, U+FB01-FB02;
+}
+@font-face {
+  font-family: 'EasySign Great Vibes';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/great-vibes-cyrillic-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+2116;
+}
+
+@font-face {
+  font-family: 'EasySign Great Vibes';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/great-vibes-cyrillic-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+462-463, U+20B4;
+}
+
+@font-face {
+  font-family: 'EasySign Great Vibes';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/great-vibes-greek-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0;
+}
+
+@font-face {
+  font-family: 'EasySign Great Vibes';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/great-vibes-latin-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17E, U+180-181, U+186-18A, U+18E-194, U+196-1A1, U+1A4-1A5, U+1A9, U+1AC-1B9, U+1C0-1C7, U+1C9-1CA, U+1CC-1F0, U+1F4-1F5, U+1F8-21B, U+21E-220, U+222-223, U+226-233, U+237, U+23A-23E, U+241-24F, U+251, U+253-254, U+256-257, U+259, U+25B, U+25F-260, U+263-266, U+268-26C, U+26F, U+272, U+275, U+27D, U+283, U+288-28C, U+292, U+294-295, U+298, U+29D, U+2B0, U+2B7, U+2B9-2BA, U+2BC, U+2BE-2C0, U+2C7-2C8, U+2CA-2CB, U+2D7, U+2DD, U+2EE, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1D58, U+1D5B, U+1D7D, U+1DA4, U+1DBB, U+1E00-1E95, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BD, U+2C60-2C66, U+2C6D, U+2C72-2C73, U+A726-A727, U+A740-A741, U+A789-A78D, U+A7A8-A7AA, U+A7AD-A7AE, U+A7B2-A7B9, U+A7DA-A7DC;
+}
+
+@font-face {
+  font-family: 'EasySign Great Vibes';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/great-vibes-vietnamese-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: 'EasySign Great Vibes';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/great-vibes-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+329, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'EasySign Great Vibes';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/great-vibes-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+302, U+306-307, U+30A-30D, U+30F-313, U+315, U+31B, U+320, U+324-328, U+32D-332, U+334-336, U+358, U+35F, U+39B, U+3A9, U+3BB, U+3C0, U+E3F, U+1DC4-1DC8, U+1DCA, U+2000-2001, U+2003-2008, U+200A, U+2010-2011, U+2015, U+2021, U+202F-2030, U+2052, U+205F, U+2070-2071, U+2074-2079, U+207F-2089, U+2126, U+2150-2154, U+2159-215E, U+2202, U+2206, U+220F, U+2211, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+25CA, U+27E8-27E9, U+AB53, U+F6C3, U+F8FF, U+FB01-FB02;
+}
+@font-face {
+  font-family: 'EasySign Parisienne';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/parisienne-latin-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+192, U+1FC-1FF, U+237, U+2C7, U+2DD, U+1E80-1E85, U+1EF2-1EF3, U+2020;
+}
+
+@font-face {
+  font-family: 'EasySign Parisienne';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/parisienne-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'EasySign Parisienne';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/parisienne-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+3BC, U+2021, U+2030, U+2202, U+2248, U+2260, U+2264-2265, U+FB01-FB02;
+}
+@font-face {
+  font-family: 'EasySign Sacramento';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/sacramento-latin-ext-400-normal.woff2) format(woff2);
+  unicode-range: U+20, U+A0, U+100-129, U+12B-130, U+132-151, U+154-17E, U+192, U+1FC-1FF, U+237, U+2C7, U+2DD, U+1E80-1E85, U+1EF2-1EF3, U+2020;
+}
+
+@font-face {
+  font-family: 'EasySign Sacramento';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/sacramento-latin-400-normal.woff2) format(woff2);
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'EasySign Sacramento';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/signature-fonts/sacramento-extra-400-normal.woff2) format(woff2);
+  unicode-range: U+2D8-2D9, U+2DB, U+315, U+3BC, U+2021, U+2030, U+2202, U+221A, U+221E, U+2248, U+2260, U+2264-2265, U+FB01-FB02;
+}
+
+.signature-dancing{font-family:"EasySign Dancing Script",cursive;font-style:normal}
+.signature-vibes{font-family:"EasySign Great Vibes",cursive;font-style:normal}
+.signature-allura{font-family:"EasySign Allura",cursive;font-style:normal}
+.signature-sacramento{font-family:"EasySign Sacramento",cursive;font-style:normal}
+.signature-parisienne{font-family:"EasySign Parisienne",cursive;font-style:normal}
+.signature-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.signature-tile{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;min-height:76px;padding:8px;border:1px solid #dcddea;border-radius:10px;background:white;color:var(--ink)}
+.signature-tile[aria-pressed=true]{border:2px solid var(--purple);background:#f0edff;padding:7px}
+.signature-sample{display:block;width:100%;font-size:25px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.signature-label{font:600 11px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--muted)}

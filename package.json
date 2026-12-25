@@ -5,17 +5,20 @@
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
-    "start": "next start --hostname 127.0.0.1"
+    "start": "next start --hostname 127.0.0.1",
+    "assign:legacy": "node scripts/assign-legacy.mjs"
   },
   "dependencies": {
-    "next": "15.5.29",
+    "next": "^16.5.3",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
     "@types/node": "https://registry.npmjs.org/@types/node/-/node-22.20.5.tgz",
     "@types/react": "https://registry.npmjs.org/@types/react/-/react-19.3.0.tgz",
-    "@types/react-dom": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz"
+    "@types/react-dom": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.3.0.tgz",
+    "typescript": "5.9.3"
   }
 }

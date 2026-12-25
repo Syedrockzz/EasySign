@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: easysign
+    runtime: docker
+    plan: 1c-2g
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    disk:
+      name: easysign-data
+      mountPath: /app/.data
+      sizeGB: 1

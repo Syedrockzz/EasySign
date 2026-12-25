@@ -71,3 +71,9 @@ Start with a modular Next.js application. Use PostgreSQL for transactional metad
 ## Release gates
 
 Before inviting real customers, complete tenant isolation and authorization reviews, secure token handling, upload scanning, document integrity checks, backup and restore procedures, operational monitoring, and review of applicable e-signature requirements for target jurisdictions. Qualified electronic signatures require appropriate trust services. The local prototype is not a production signing system.
+
+## Account milestone update
+
+Account registration, session cookies, organization membership, role checks and workspace switching are implemented for local development. Document queries are scoped to the active workspace. Existing unassigned drafts require the explicit assignment command in the README.
+
+Next: PDF signing field placement and immutable send requests. Email verification, password recovery and production security review remain release gates.

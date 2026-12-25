@@ -4,7 +4,7 @@ export type Draft = {
   title: string;
   filename: string;
   size: number;
-  status: 'draft';
+  status: 'draft' | 'sent' | 'completed';
   recipients: Recipient[];
   createdAt: string;
   updatedAt: string;
